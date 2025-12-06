@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Web</title>
+</head>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    :root {
+        --primary-color: #001628;
+        --secondary-color: #001628;
+        --pt-color: rgba(0, 162, 255, 0.756);
+    }
+
+    body {
+        background-color: black;
+    }
+
+    header {
+        position: sticky;
+        top: 0;
+        background: transparent;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 10%;
+        font-size: 20px;
+    }
+
+    .logo {
+        font-size: 30px;
+        font-weight: 700;
+        color: white;
+        cursor: pointer;
+        transition: all 0.3s ease-in-out;
+    }
+
+    .logo:hover {
+        color: var(--pt-color);
+        transform: scale(1.1);
+    }
+
+    .navbar ul {
+        display: flex;
+        gap: 30px;
+    }
+
+    .navbar ul a {
+        text-decoration: none;
+        color: white;
+    }
+
+    .navbar ul .btn1 {
+        background-color: var(--pt-color);
+        color: rgb(255, 255, 255);
+        padding: 10px;
+        border-radius: 10px;
+        transition: all 0.3s ease-in-out;
+    }
+
+    .navbar ul .btn1:hover {
+        color: black;
+        background-color: white;
+        transform: scale(1.1);
+        transition: all 0.3s ease-in-out;
+    }
+
+    .navbar ul a:hover {
+        color: var(--pt-color);
+        transform: scale(1.1);
+        transition: all 0.3s ease-in-out;
+    }
+
+    .hero-section {
+        display: flex;
+        justify-content: space-between;
+        /* height: 100vh; */
+        padding: 130px 10%;
+        margin: auto;
+        color: white;
+    }
+
+    .hero-content {
+        max-width: 40%;
+        width: 100%;
+        margin-top: 6%;
+        font-size: 20px;
+        line-height: 1.5;
+
+    }
+
+    .hero-content h1 {
+        font-size: 50px;
+        font-weight: 700;
+    }
+
+    .hero-content h3 {
+        font-size: 40px;
+        font-weight: 700;
+        color: rgba(0, 162, 255, 0.756);
+    }
+
+    .hero-content p {
+        font-size: 20px;
+        line-height: 1.5;
+    }
+
+    .hero-button {
+        display: flex;
+        gap: 12px;
+        margin-top: 20px;
+    }
+
+    .hero-button a {
+        text-decoration: none;
+        color: black;
+        font-weight: 600;
+        padding: 12px;
+        border-radius: 10px;
+        background-color: white;
+        transition: all 0.3s ease-in-out;
+    }
+
+    .hero-button a:hover {
+        background-color: var(--pt-color);
+        color: white;
+        transform: scale(1.1);
+        transition: all 0.3s ease-in-out;
+    }
+
+    .hero-image {
+        width: 500px;
+        height: 500px;
+        border-radius: 10%;
+        overflow: hidden;
+    }
+
+    .hero-image img {
+        width: 500px;
+        height: 500px;
+        object-fit: cover;
+        border-radius: 10%;
+        opacity: 1;
+        transition: .5s ease-in-out;
+    }
+
+    .hero-image:hover {
+        box-shadow: 0 0 10px rgba(221, 221, 221, 0.5);
+        transform: scaleZ(1.1);
+        transition: .5s ease-in-out;
+        opacity: 0.5;
+    }
+
+    .dynamic-section {
+        max-width: 1000px;
+        margin: 150px auto;
+        background-color: black;
+        padding: 12px;
+        height: 70vh;
+    }
+
+    h2 {
+        font-size: 30px;
+        font-weight: 700;
+        text-align: center;
+        color: white;
+        margin-bottom: 30px;
+    }
+
+    .dynamic-container {
+        max-width: 1400px;
+        display: flex;
+        width: 100%;
+        height: 60%;
+        margin: auto;
+        gap: 15px;
+        padding: 6px;
+        border: 2px solid white;
+        border-radius: 10px;
+
+    }
+
+    .dynamic-item {
+        position: relative;
+        flex: 1;
+        background-position: center;
+        background-size: cover;
+        overflow: hidden;
+        opacity: 1;
+        transition: flex 0.5s ease-in-out;
+    }
+
+    .dynamic-item:hover {
+        flex: 2.4;
+    }
+
+    .dynamic-item span {
+        color: red;
+    }
+
+    .dynamic-item img {
+        border-radius: 10px;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .dynamic-item h3 {
+        position: absolute;
+        bottom: 20px;
+        left: 20px;
+        color: var(--pt-color);
+        font-size: 20px;
+        text-align: center;
+        transition: opacity 0.3s ease, transform 0.3s ease;
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    .dynamic-item:hover h3 {
+        opacity: 1;
+        transform: translateY(-20px);
+    }
+
+
+    /* services section */
+    .services-section {
+        max-width: 1200px;
+        margin: 0 auto;
+
+    }
+    .services-section h2{
+        text-align: center;
+        font-size: 36px;
+        font-weight: 700;
+        color: white;
+        margin-bottom: 35px;
+    }
+    .services-container{
+        display: flex;
+       justify-content: center;
+       align-items: center;
+       gap: 40px;
+       
+    }
+    .services-item{
+        width: 500px;
+        height: 230px;
+        background-color: #333;
+        box-shadow: 0 2px 4px 6px rgba(255, 255, 255, 0.234);
+       color: white;
+       padding: 20px;
+       border-radius: 10px;
+      line-height: 1.3;
+      margin-bottom: 200px;
+    }
+    .services-item h3{
+        text-align: center;
+        font-size: 24px;
+        font-weight: 700;
+        color: var(--pt-color);
+        margin-bottom: 12px;
+    }
+    .services-item p{
+        text-align: center;
+        font-size: 16px;
+        font-weight: 600;
+        margin-bottom: 12px;
+    }
+    .services-item:hover{
+        transform: scale(1.03);
+        box-shadow: 0 2px 4px 6px rgba(255, 255, 255, 0.218);
+     
+    }
+    .services-item a{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+       background-color: white;
+       padding: 12px;
+       border-radius: 8px;
+       text-decoration: none;
+       font-weight: 600;
+       color: black;
+       border: 2px solid white;
+       box-shadow: 0 2px 2px 6px rgba(255, 255, 255, 0.136);
+       transition: 0.3s;
+    }
+    .services-item a:hover{
+        background-color: var(--pt-color);
+        color: white;
+        transform: scale(1.01);
+    }
+
+</style>
+
+<body>
+
+    <header>
+        <div class="logo">
+            Oskarto
+        </div>
+        <nav class="navbar">
+            <ul>
+                <a href="#">Home</a>
+                <a href="#professionals">Professionals</a>
+                <a href="#">services</a>
+                <a href="#" class="btn1">Contact</a>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1>Hi, I'm Oskarto</h1>
+            <h3>Web Developer</h3>
+            <p>Dynamic Web is a website that provides dynamic web development services.
+                Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quod.
+                Lorem ipsum, dolor sit amet consectetur adipisicing elit. Voluptatem fugit harum dolore molestias
+                reprehenderit beatae. Animi perspiciatis incidunt voluptatum consectetur pariatur iure alias nemo
+                fugiat, tenetur doloremque ut quisquam ex!
+            </p>
+            <div class="hero-button">
+                <a href="#">Get Started</a>
+                <a href="#">Download CV</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="https://i.pinimg.com/736x/eb/a5/65/eba565415849c5ed3f054a6fd73f7f5a.jpg" alt="">
+        </div>
+
+
+    </section>
+
+
+    <!-- dynamic section -->
+    <section id="professionals" class="dynamic-section">
+        <h2>Professionals</h2>
+        <div class="dynamic-container">
+            <div class="dynamic-item">
+                <img src="https://i.pinimg.com/736x/eb/a5/65/eba565415849c5ed3f054a6fd73f7f5a.jpg" alt="">
+                <h3> <span>Web</span> Development</h3>
+            </div>
+            <div class="dynamic-item">
+                <img src="https://i.pinimg.com/736x/61/59/b7/6159b75a31ada3031d6595bf1bd249a4.jpg" alt="">
+                <h3> <span>Web</span> Designer</h3>
+            </div>
+            <div class="dynamic-item">
+                <img src="https://i.pinimg.com/1200x/58/58/2d/58582dcd65453227c8b794cbf89c0c2e.jpg" alt="">
+                <h3> <span>Web</span> Mobile app</h3>
+            </div>
+            <div class="dynamic-item">
+                <img src="https://i.pinimg.com/736x/6e/39/39/6e3939145bbe321682719442fec2f98f.jpg" alt="">
+                <h3> <span>Web</span> Security</h3>
+            </div>
+            <div class="dynamic-item">
+                <img src="https://i.pinimg.com/736x/b0/57/d3/b057d31e79714503f1e754a021381733.jpg" alt="">
+                <h3> <span>Web</span> SEO</h3>
+            </div>
+            <div class="dynamic-item">
+                <img src="https://i.pinimg.com/1200x/3d/8f/9d/3d8f9d14ed661daf72b43ae4e57a8a5e.jpg" alt="">
+                <h3> <span>Web</span> Marketing</h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- services section -->
+    <section id="services" class="services-section">
+        <h2>Our Services</h2>
+        <div class="services-container">
+            <div class="services-item">
+                <h3>Web Development</h3>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quod
+                    Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                </p>
+                <div class="btn-2">
+                    <a href="#">Read More</a>
+                </div>
+            </div>
+            <div class="services-item">
+                <h3>Web Security</h3>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quod
+                    Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                </p>
+                <a href="#">Read More</a>
+            </div>
+            <div class="services-item">
+                <h3>Web Design</h3>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quod
+                    Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                </p>
+                <a href="#">Read More</a>
+            </div>
+
+        </div>
+    </section>
+
+
+
+</body>
+
+</html>
